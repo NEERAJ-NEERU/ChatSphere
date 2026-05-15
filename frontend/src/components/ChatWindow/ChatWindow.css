@@ -64,6 +64,13 @@
   outline: none;
 }
 
+.typing-indicator {
+  padding: 0 20px 12px;
+  color: #475569;
+  font-size: 14px;
+  min-height: 24px;
+}
+
 .send-button {
   margin-left: 10px;
   width: 100px;

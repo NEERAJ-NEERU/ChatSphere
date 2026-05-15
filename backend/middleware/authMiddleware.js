@@ -15,6 +15,7 @@ const authMiddleware = (req, res, next) => {
       id: decoded.id,
       username: decoded.username,
       email: decoded.email,
+      avatarUrl: decoded.avatarUrl || '',
     }
     next()
   } catch (error) {

@@ -57,9 +57,15 @@ const initDb = async () => {
             username TEXT NOT NULL UNIQUE,
             email TEXT NOT NULL UNIQUE,
             password TEXT NOT NULL,
+            avatarUrl TEXT DEFAULT '',
             createdAt TEXT DEFAULT CURRENT_TIMESTAMP
           )
         `)
+
+        const userColumns = await all(`PRAGMA table_info(users)`)
+        if (!userColumns.some(column => column.name === 'avatarUrl')) {
+          await run(`ALTER TABLE users ADD COLUMN avatarUrl TEXT DEFAULT ''`)
+        }
 
         await run(`
           CREATE TABLE IF NOT EXISTS rooms (

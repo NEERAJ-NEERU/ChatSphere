@@ -9,6 +9,7 @@ const createToken = user => {
       id: user.id,
       username: user.username,
       email: user.email,
+      avatarUrl: user.avatarUrl || '',
     },
     secret,
     { expiresIn: '7d' },
@@ -16,7 +17,7 @@ const createToken = user => {
 }
 
 const register = async (req, res) => {
-  const { username, email, password } = req.body
+  const { username, email, password, avatarUrl = '' } = req.body
 
   if (!username || !email || !password) {
     return res.status(400).json({ message: 'Username, email and password are required.' })
@@ -34,14 +35,15 @@ const register = async (req, res) => {
 
     const hashedPassword = await bcrypt.hash(password, 10)
     const result = await run(
-      'INSERT INTO users (username, email, password) VALUES (?, ?, ?)',
-      [username, email, hashedPassword],
+      'INSERT INTO users (username, email, password, avatarUrl) VALUES (?, ?, ?, ?)',
+      [username, email, hashedPassword, avatarUrl],
     )
 
     const user = {
       id: result.lastID,
       username,
       email,
+      avatarUrl,
     }
     const token = createToken(user)
 
@@ -78,6 +80,7 @@ const login = async (req, res) => {
         id: user.id,
         username: user.username,
         email: user.email,
+        avatarUrl: user.avatarUrl || '',
       },
       token,
     })
@@ -92,11 +95,66 @@ const getProfile = async (req, res) => {
     return res.status(401).json({ message: 'Unauthorized.' })
   }
 
-  res.json({ user: req.user })
+  try {
+    const user = await get(
+      'SELECT id, username, email, avatarUrl FROM users WHERE id = ?',
+      [req.user.id],
+    )
+
+    if (!user) {
+      return res.status(404).json({ message: 'User not found.' })
+    }
+
+    res.json({ user })
+  } catch (error) {
+    console.error('Get profile error:', error)
+    res.status(500).json({ message: 'Unable to load profile.' })
+  }
+}
+
+const updateProfile = async (req, res) => {
+  if (!req.user) {
+    return res.status(401).json({ message: 'Unauthorized.' })
+  }
+
+  const { username, email, avatarUrl = '' } = req.body
+
+  if (!username || !email) {
+    return res.status(400).json({ message: 'Username and email are required.' })
+  }
+
+  try {
+    const existingUser = await get(
+      'SELECT * FROM users WHERE (email = ? OR username = ?) AND id != ?',
+      [email, username, req.user.id],
+    )
+
+    if (existingUser) {
+      return res.status(409).json({ message: 'Username or email already in use.' })
+    }
+
+    await run(
+      'UPDATE users SET username = ?, email = ?, avatarUrl = ? WHERE id = ?',
+      [username, email, avatarUrl, req.user.id],
+    )
+
+    const updatedUser = await get(
+      'SELECT id, username, email, avatarUrl FROM users WHERE id = ?',
+      [req.user.id],
+    )
+
+    const token = createToken(updatedUser)
+
+    res.json({ user: updatedUser, token })
+  } catch (error) {
+    console.error('Update profile error:', error)
+    res.status(500).json({ message: 'Unable to update profile.' })
+  }
 }
 
 module.exports = {
   register,
   login,
   getProfile,
+  updateProfile,
 }

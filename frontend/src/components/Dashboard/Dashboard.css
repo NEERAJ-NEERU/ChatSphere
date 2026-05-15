@@ -37,11 +37,81 @@
   background-color: #475569;
 }
 
-.online-dot {
+.status-dot {
   height: 10px;
   width: 10px;
-  background-color: #22c55e;
   border-radius: 50%;
   display: inline-block;
   margin-right: 10px;
+}
+
+.status-dot.online {
+  background-color: #22c55e;
+}
+
+.status-dot.offline {
+  background-color: #9ca3af;
+}
+
+.profile-card {
+  background-color: #0f172a;
+  padding: 16px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+}
+
+.profile-avatar {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  display: block;
+  margin: 0 auto 16px;
+}
+
+.profile-fields {
+  display: grid;
+  gap: 12px;
+}
+
+.profile-label {
+  color: #cbd5e1;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile-input {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #475569;
+  background-color: #1e293b;
+  color: #f8fafc;
+}
+
+.profile-input::placeholder {
+  color: #94a3b8;
+}
+
+.profile-save-button {
+  width: 100%;
+  padding: 10px 0;
+  border: none;
+  border-radius: 10px;
+  background-color: #22c55e;
+  color: #0f172a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.profile-save-button:hover {
+  background-color: #16a34a;
+}
+
+.profile-status {
+  color: #f8fafc;
+  font-size: 13px;
+  margin-top: 8px;
 }
