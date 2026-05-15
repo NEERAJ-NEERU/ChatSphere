@@ -1,0 +1,12 @@
+.roomlist-container {
+  padding: 15px;
+}
+
+.roomlist-container h3 {
+  color: white;
+}
+
+.room-item {
+  list-style: none;
+  padding: 10px;
+}

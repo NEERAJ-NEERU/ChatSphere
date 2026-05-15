@@ -1,0 +1,47 @@
+.dashboard-container {
+  display: flex;
+  height: 100vh;
+  background-color: #f8fafc;
+}
+
+.sidebar {
+  width: 280px;
+  background-color: #1e293b;
+  padding: 20px;
+  color: white;
+}
+
+.sidebar-heading {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.room-list,
+.user-list {
+  list-style-type: none;
+  padding: 0;
+  margin-bottom: 30px;
+}
+
+.room-item,
+.user-item {
+  padding: 12px;
+  margin-bottom: 10px;
+  background-color: #334155;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.room-item:hover,
+.user-item:hover {
+  background-color: #475569;
+}
+
+.online-dot {
+  height: 10px;
+  width: 10px;
+  background-color: #22c55e;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 10px;
+}

@@ -1,0 +1,37 @@
+.message-input-container {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  background-color: #ffffff;
+  border-top: 1px solid #d1d5db;
+}
+
+.message-input {
+  flex: 1;
+  height: 45px;
+  padding: 10px 15px;
+  font-size: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+}
+
+.message-input:focus {
+  border-color: #2563eb;
+}
+
+.send-button {
+  height: 45px;
+  width: 100px;
+  margin-left: 10px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.send-button:hover {
+  background-color: #1d4ed8;
+}
